@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon.svg" alt="" width="22" height="22">
+    <h1>Teams Transcript Exporter</h1>
+  </header>
+
+  <!-- Not found -->
+  <section id="view-notfound" hidden>
+    <p id="nf-msg" class="muted"></p>
+    <ol class="steps">
+      <li>Abre la reunión → pestaña <b>Recap</b>.</li>
+      <li>Haz clic en <b>Transcript</b> para que se vea el panel.</li>
+      <li>Vuelve a abrir esta extensión.</li>
+    </ol>
+    <button id="btn-pick-nf" class="secondary">Seleccionar el panel manualmente</button>
+  </section>
+
+  <!-- Main -->
+  <section id="view-main" hidden>
+    <div class="card">
+      <div id="status" class="status"></div>
+      <div id="progress-wrap" class="progress" hidden>
+        <div class="track"><div id="progress-bar" class="bar"></div></div>
+        <div id="progress-text" class="muted small"></div>
+      </div>
+      <div class="row">
+        <button id="btn-scan" class="primary">Extraer transcripción</button>
+        <button id="btn-cancel" class="secondary" hidden>Cancelar</button>
+        <select id="sel-speed" title="Velocidad del scroll">
+          <option value="150">Rápido</option>
+          <option value="300">Normal</option>
+          <option value="700">Seguro</option>
+        </select>
+      </div>
+      <p class="muted small">Tip: pausa el video para que el panel no salte solo mientras se extrae.</p>
+    </div>
+
+    <div id="export" hidden>
+      <div class="card">
+        <h2>Rango de tiempo</h2>
+        <div class="row">
+          <label class="field">Desde<input id="in-from" placeholder="inicio" autocomplete="off"></label>
+          <label class="field">Hasta<input id="in-to" placeholder="final" autocomplete="off"></label>
+          <button id="btn-range-reset" class="ghost" title="Todo completo">Todo</button>
+        </div>
+        <p class="muted small">Formato <code>mm:ss</code>, <code>h:mm:ss</code> o minutos (<code>15</code>). Vacío = sin límite.</p>
+        <div id="gaps"></div>
+      </div>
+
+      <div class="card">
+        <h2>Participantes <button id="btn-sp-all" class="ghost tiny">todos</button><button id="btn-sp-none" class="ghost tiny">ninguno</button></h2>
+        <div id="speakers" class="speakers"></div>
+      </div>
+
+      <div class="card">
+        <h2>Formato</h2>
+        <label class="check"><input type="checkbox" id="chk-ts"> Incluir marcas de tiempo</label>
+        <label class="check"><input type="checkbox" id="chk-merge"> Unir intervenciones seguidas de la misma persona</label>
+        <label class="check"><input type="checkbox" id="chk-gaps"> Marcar saltos de ≥ <input id="in-gapmin" type="number" min="1" max="120" class="num"> min</label>
+        <label class="check"><input type="checkbox" id="chk-saveas"> Preguntar dónde guardar</label>
+      </div>
+
+      <div class="card">
+        <div id="summary" class="small"></div>
+        <pre id="preview"></pre>
+        <label class="field wide">Archivo<input id="in-filename" autocomplete="off"></label>
+        <div class="row">
+          <button id="btn-download" class="primary">Descargar .txt</button>
+          <button id="btn-copy" class="secondary">Copiar</button>
+        </div>
+      </div>
+    </div>
+
+    <details class="more">
+      <summary>Más</summary>
+      <button id="btn-pick" class="ghost">Seleccionar otro panel manualmente</button>
+      <button id="btn-diag" class="ghost">Copiar diagnóstico (si algo sale mal)</button>
+    </details>
+  </section>
+
+  <div id="toast" hidden></div>
+  <script src="parser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
